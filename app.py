@@ -1,7 +1,7 @@
 """
 Examen Unidad III 
-Autor: [Tu Nombre]
-Fecha: [Fecha Actual]
+Autor: Maria Adalid Bahena Praxedis
+Fecha: Miércoles 29 Octubre 2025
 
 Descripción:
 Objetivo del examen
@@ -48,19 +48,28 @@ Puedes ocupar css para añadir puntos a tu examen, perzonalizalo con estilos com
     }
 </style>
 
-Puntos extra para añador formula en el cmapo de otros
+Puntos extra para añador formula en el campo de otros
 la formula es la siguente: 
 
 último octeto de la IP * 3 + longitud del nombre del dispositivo + ":" + nombre (Cambiando los espacios por _)
 
 """
-from flask import Flask, jsonify, render_template_string, request, redirect, url_for
+
+from flask import Flask, request, jsonify, render_template_string
 
 app = Flask(__name__)
 
-@app.route('/', methods=['GET'])
-def test():
-   return "Hola mundo" 
-   
-if __name__ == '__main__':
-    app.run(debug=True)
+# Diccionario de dispositivos
+dispositivos = {
+    "router01": {
+        "id": "router01",
+        "nombre": "Router Principal",
+        "descripcion": "Router de borde para salida a Internet",
+        "ip": "192.168.1.1",
+        "mac": "00:1A:2B:3C:4D:5E",
+        "ubicacion": "Sala de servidores",
+        "tipo": "Router",
+        "otros": ""
+    }
+}
+
