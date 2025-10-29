@@ -107,3 +107,23 @@ def agregar_dispositivo():
 
     dispositivos[data["id"]] = data
     return jsonify({"mensaje": "Dispositivo agregado", "dispositivo": data}), 201
+
+# Modificar un dispositivo existente
+@app.route('/dispositivos/<id>', methods=['PUT'])
+def modificar_dispositivo(id):
+    if id not in dispositivos:
+        return jsonify({"error": "Dispositivo no encontrado"}), 404
+
+    data = request.get_json()
+    for clave, valor in data.items():
+        dispositivos[id][clave] = valor
+
+    return jsonify({"mensaje": "Dispositivo modificado", "dispositivo": dispositivos[id]}), 200
+
+# Ruta de prueba
+@app.route('/', methods=['GET'])
+def test():
+    return "API funcionando correctamente"
+
+if __name__ == '__main__':
+    app.run(debug=True)
