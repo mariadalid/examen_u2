@@ -60,16 +60,40 @@ from flask import Flask, request, jsonify, render_template_string
 app = Flask(__name__)
 
 # Diccionario de dispositivos
-dispositivos = {
-    "router01": {
-        "id": "router01",
-        "nombre": "Router Principal",
-        "descripcion": "Router de borde para salida a Internet",
-        "ip": "192.168.1.1",
-        "mac": "00:1A:2B:3C:4D:5E",
-        "ubicacion": "Sala de servidores",
-        "tipo": "Router",
-        "otros": ""
-    }
-}
+dispositivos = {}
 
+# Mostrar los dispositivos
+@app.route('/dispositivos_html', methods=['GET'])
+def mostrar_dispositivos_html():
+    html = """
+    <html>
+    <head>
+        <title>Listado de Dispositivos</title>
+        <style>
+            .dispositivo {
+                color-font: orange;
+                font-family: Arial;
+                background: yellow;
+                border: 5px solid #000000;
+                padding: 10px;
+                margin: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Dispositivos de Red</h1>
+        {% for d in dispositivos.values() %}
+        <div class="dispositivo">
+            <h2>{{ d.nombre }}</h2>
+            <p><b>Descripción:</b> {{ d.descripcion }}</p>
+            <p><b>IP:</b> {{ d.ip }}</p>
+            <p><b>MAC:</b> {{ d.mac }}</p>
+            <p><b>Ubicación:</b> {{ d.ubicacion }}</p>
+            <p><b>Tipo:</b> {{ d.tipo }}</p>
+            <p><b>Otros:</b> {{ d.otros }}</p>
+        </div>
+        {% endfor %}
+    </body>
+    </html>
+    """
+    return render_template_string(html, dispositivos=dispositivos)
